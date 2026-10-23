@@ -16,7 +16,7 @@ The project data is organized in the following directories:
 
 - **Raw data:** [`data/`](data/)
 - **Processed data:** [`output/`](output/)
-⚠️ Some generate files in the output folder exceed 300 MB. Therefore, the output folder is not uploaded to github (file size limited to 100MG). If you want to check the output csv files, run the notebooks.
+⚠️ Some generated files in the output folder exceed 300 MB. Therefore, the output folder is not uploaded to github (file size limited to 100MG). If you want to check the output csv files, run the notebooks.
 
 Please read any accompanying documentation in these folders before using the
 data. Keep raw data unchanged and use the processed data for reproducing the
