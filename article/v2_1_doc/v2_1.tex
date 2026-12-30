@@ -1,0 +1,399 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with`a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{natbib}
+\setcitestyle{round}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Tell LaTeX where to look for images
+\graphicspath{{figures/}}
+
+\title{Impacts of Monetary Policy on the Cost of Living Index (ICV) of Florianópolis\thanks{The Working Paper presents the partial results of an ongoing undergraduate research project developed at the Santa Catarina State University (UDESC). This study is supported by an undergraduate research scholarship from the National Council for Scientific and Technological Development (CNPq). All errors are mine.}}
+
+\author{Luiz Victório Baptista Neto \\ Alexandre Schwinden Garcia}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper examines how the cost of living in Florianópolis, Brazil, responds to changes in the real Selic rate, using local projections with the Cost of Living Index (ICV) as the response variable. 
+We estimate the response of the headline ICV and its Food, Food at Home, and Food Away from Home subgroups to a shock of 1 p.p. per month in the real Selic rate, using monthly data from 2001 to 2025 and separate samples before and after the ICV's 2019 methodological update. 
+An increase in the real Selic lowers monthly inflation in all four indices (headline ICV inflation falls by about 0.31 p.p. after one month), but the responses differ in magnitude, timing, and persistence, not in direction (with one isolated exception). 
+After the update, Food at Home loses significance, while Food Away from Home gains significance, suggesting a change in the transmission pattern of real Selic shocks. We do not attribute this change to the update alone, as the post-update sample coincides with the COVID-19 pandemic and is relatively short.
+We also show that Florianópolis inflation, as measured by the ICV, was more volatile than national inflation, measured by the IPCA, before the update but less volatile afterward, and was above it in most months, with a higher average inflation rate.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+The Central Bank of Brazil (BCB) is responsible for implementing monetary policy in Brazil, with the primary objective of maintaining price stability.
+This objective is operationalized through an inflation target set by the National Monetary Council (CMN), which is reached through the use of various monetary policy instruments, including the Selic rate, Brazil's benchmark interest rate.
+Through open market operations, the BCB steers the overnight interbank rate (Selic) toward its target, which then affects the economy through various transmission channels, ultimately influencing inflation and economic activity.
+The influence of monetary policy in the economy is found to be unequal across different sectors and regions (see Section~\ref{sec:literature}), which is known as the heterogeneous effect of monetary policy shocks.
+
+There are a number of transmission mechanisms (or channels) through which changes in monetary policy affect the economy, and the effectiveness of these mechanisms depends on how obstructed they are. The more obstructed the channels, the weaker the pass-through and the tighter policy must be to achieve the same effect. \citet{barboza2015taxa} argues that a higher interest rate is required to achieve the same effect in Brazil than in other countries, due to the partial obstruction of several transmission channels.
+
+\citet{ribeiro2024impact} studied the heterogeneous effects of monetary policy shocks on the Brazilian economy using local projections, with the IPCA (a national inflation index) and its subgroups as response variables. Florianópolis, however, is not covered by the IPCA, despite being a state capital with about 537 thousand inhabitants in 2022, according to the Brazilian Institute of Geography and Statistics \citep{ibge2022censo}, and a GDP of over R\$ 30 billion in 2023, at current prices \citep{ibge2023pib}. The only consumer price index computed specifically for the city is the Cost of Living Index (ICV), calculated by Udesc Esag since 1968.
+
+We use the local projections method to estimate the impulse response functions of the headline ICV, its Food subgroup, and the Food at Home (FaH) and Food Away from Home (FAfH) subgroups to a 1 p.p. shock in the ex-post real Selic rate (Selic minus same-month IPCA), using monthly data from July 2001 to December 2025 (the full sample). Because the ICV series underwent a methodological update in January 2019, we also estimate the model on a pre-update sample (July 2001 to December 2018) and a post-update sample (January 2019 to December 2025), which allows us to compare the effects of real Selic shocks before and after the update.
+
+We find that all four series decline after an increase in the real Selic, but with different magnitudes, timings, and persistence. The transmission pattern of real Selic shocks appears to have changed after the methodological update in the ICV series. 
+The change in the transmission pattern may be related to the methodological update or to the COVID-19 pandemic, which led to substantial changes in the consumption patterns of households and in the supply side of the economy, as discussed in Section~\ref{sec:icv-ipca}. 
+
+To the best of our knowledge, this is the first paper to use local projections to study how monetary policy affects a Brazilian city-level price index. We do this for the ICV of Florianópolis, a city the IPCA does not cover. The results add regional evidence to the literature on the heterogeneous effects of monetary policy.
+
+The remainder of the paper is organized as follows.
+In Section~\ref{sec:literature}, we review the literature on monetary policy transmission and its heterogeneous effects.
+In Section~\ref{sec:icv-ipca}, we compare the ICV with the IPCA in terms of volatility, average inflation, and distance from the inflation target.
+In Section~\ref{sec:methodology}, we present the methodology used in this paper, including the data, the variables, and the econometric model. 
+Section~\ref{sec:Results} presents the results, Section~\ref{sec:limitations} discusses the limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Literature review}
+\label{sec:literature}
+The Brazilian Central Bank (BCB) is responsible for the implementation of monetary policy in Brazil and, by law, 
+the BCB's main objective is to maintain price stability \citep{brasil2021leicomplementar179}, which is defined as an inflation target set by the National Monetary Council (CMN). 
+The BCB uses various tools to achieve this objective, including the Selic rate, which is the benchmark interest rate in Brazil.
+
+From the employment of the monetary policy instruments to their effect on the economy, a number of chained events might take place. 
+The chain of events is known as the transmission channels of monetary policy. 
+The transmission channels of monetary policy are the mechanisms through which changes in monetary policy affect the economy.
+Many authors have identified various transmission channels, including \citet{bernanke1995inside} formalizing the credit channel, and \citet{christiano1997sticky} identifying the supply-side cost channel. 
+
+Out of many transmission mechanisms, \citet{mishkin1996channels} ranks four main channels of monetary policy: the interest rate channel, the credit channel, the exchange rate channel, and the asset price channel. Depending on the state of these channels, the effects of monetary policy shocks can be more or less pronounced. 
+An obstructed transmission channel can lead to a weaker effect of monetary policy shocks on the economy, while an unobstructed transmission channel can lead to a stronger effect of monetary policy shocks on the economy.
+The more obstructed the transmission channels are, the tighter the monetary policy must be in order to achieve the same effect.
+
+\citet{barboza2015taxa} studied the effectiveness of the transmission channels of monetary policy in Brazil.
+He found that the BCB is in some measure hindered by the obstruction of several transmission channels, which leads to a weaker effect of monetary policy shocks on the economy.
+The main reasons pointed out by the author include: 
+(i) segmentation of the credit market. About 40\% of the market accounts for targeted credit lines, which are not affected by the Selic rate; 
+(ii) low penetration of untargeted credit within the income determination process. In 2013, the share of free credit in the economy accounted for less than 30\% of the aggregate demand;
+(iii) the truncated structure of the yield curve, which is a symptom of an immature market of long-term bonds;
+(iv) the high share of Selic-indexed bonds like the Financial Treasury Bills (LFTs) in the public debt, which weakens the asset value channel and can even raise bondholders' interest income;
+(v) the amount of controlled prices in the Consumer Price Index (IPCA), which is the main inflation index in Brazil. About 25\% of the IPCA basket is composed of controlled prices, also not affected by the Selic rate.
+
+The aforementioned factors, among others, not only lead to a weaker policy instrument but also a less homogeneous effect of monetary policy shocks on the economy. 
+Depending on the price-setting dynamics and on how dependent prices are on these mechanisms, the response to the policy rates may vary significantly across different sectors and regions. 
+
+The heterogeneous effect of monetary policy shocks can be assessed in many different forms and at many different administrative levels.
+At the continental level, \citet{angeloni2003monetary} found early evidence of asymmetric responses to monetary policy shocks by investigating how different countries under the European Monetary Union (EMU) respond to the same monetary policy shock.
+\citet{altavilla2005cross} extends the EMU countries analysis and finds that, no matter how monetary policy is used, output gap and inflation movements are similar across countries, but the degree to which they respond varies, highlighting the geoeconomic idiosyncrasies of each country. 
+
+Within the same country, the effects of monetary policy shocks can also be heterogeneous across different regions, sectors, income groups, and consumption baskets. 
+\citet{anagnostou2016regional} found that the effects of monetary policy shocks on regional economic activity in Greece are affected by the role of industrial structures.
+According to \citet{shagi2025china}, possible determinants of the heterogeneous effects of monetary policy shocks in China include the advancement of market institutions, the share of state-owned enterprises, and the size of the private sector. 
+
+At the firm level, and according to each firm's position in the production chain, \citet{ghassibe2021monetary} shows that price rigidity can be passed downstream in the production chain depending on the network structure.  
+\citet{grigoli2026production} distinguishes how upstream and downstream firms in the production chain respond differently to monetary policy shocks (upstream firms are more responsive to monetary policy shocks than downstream firms).
+
+Furthermore, the effects of monetary policy shocks on the price level can also be analyzed 
+by decomposing inflation using semi-structural or structural models \citep{BCB2025Semiestruturais, BCB2025Samba}, 
+by decomposing inflation into core components \citep{BCB2018Nucleai} and, 
+as in most inflation indexes, by different consumption baskets \citep{BCB2018Basket}, known as subgroups.
+
+At the basket level, \citet{ribeiro2024impact} studied the heterogeneous effects of monetary policy shocks on the Brazilian economy using a local projections approach with the IPCA and its subgroups as the response variable. 
+We extend their analysis by using the Cost of Living Index (ICV) as the response variable, which is a localized measure of inflation in Florianópolis.
+
+
+\section{Inflation and monetary policy in Brazil and Florianópolis}
+\label{sec:icv-ipca}
+
+In 2019, the ICV went through a methodological update, converging toward the IPCA methodology \citep{udesc2019icv}. 
+Therefore, we divide the data into two periods: a pre-update period\footnote{The pre-update period starts earlier than the pre-update sample used in the local projections, because the descriptive comparison does not depend on the control variables.} (January 2000 to December 2018) and a post-update period (January 2019 to December 2025); the whole period covers both.\footnote{Because the statistics are computed on 12-month inflation rates, the 12-month rates from January to November 2019 still include months measured with the old ICV methodology.} 
+In the pre-update period, the ICV has a variance of 10.29 p.p.², while the IPCA has a variance of 7.32 p.p.².
+In the post-update period, the ICV variance falls to 5.38, a smaller value than the IPCA variance of 6.51. 
+The ICV also has a higher average 12-month inflation than the IPCA in both periods (6.44\% against 6.23\% in the whole period), and it is above the IPCA in 61.54\% of the months in the whole period.
+
+
+\begin{table}[H]
+    \centering
+    \caption{ICV and IPCA before and after the methodological update (12-month inflation rates)}
+    \label{tab:variance}
+    \begin{tabular}{lccc}
+        \hline
+         & Pre-update period & Post-update period & Whole period \\
+         & (2000--2018) & (2019--2025) & (2000--2025) \\
+        \hline
+        \multicolumn{4}{l}{\textit{Variance (p.p.$^2$)}} \\
+        \quad ICV & 10.29 & 5.38 & 9.09 \\
+        \quad IPCA & 7.32 & 6.51 & 7.28 \\[2pt]
+        \multicolumn{4}{l}{\textit{Mean (\%)}} \\
+        \quad ICV & 6.67 & 5.82 & 6.44 \\
+        \quad IPCA & 6.50 & 5.51 & 6.23 \\[2pt]
+        Months with ICV above IPCA (\%) & 58.33 & 70.24 & 61.54 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The post-update period also coincides with the COVID-19 pandemic and an unusual monetary environment: the BCB cut the Selic rate from 6.5\% to 2.0\% between July 2019 and August 2020, IPCA inflation exceeded the upper bound of the target band in 2021 and 2022, and the real Selic rate turned negative (Figure~\ref{fig:diagram1}). The pandemic plausibly shifted household consumption from services, such as restaurants, toward goods, such as Food at Home. Because these events overlap with the methodological update, differences between the pre- and post-update samples cannot be attributed to the methodological update alone.
+
+\begin{figure}[H]
+    \centering
+    % \title{12 month accumulative inflation in Florianópolis and Brazil and inflation target}
+    \textbf{12-month cumulative inflation in Florianópolis and Brazil, and inflation target}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_1.png}
+    \caption{ICV in blue, IPCA in black, and the inflation target as the dashed black line. The gray bands are the upper and lower limits of the inflation target. The green vertical line marks the methodological update in the ICV series. The orange band marks the COVID-19 recession (2020Q1--2020Q2) as dated by CODACE/FGV IBRE \citep{trece2024datacao}.}
+    \label{fig:diagram1}
+\end{figure}
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Data and variables}
+\label{sec:data-variables}
+% Common features that apply to all variables
+The data used in this paper are interest rates (Selic and real Selic), price variation (IPCA, ICV and its subgroups, and gasoline price) and energy consumption. All data are obtained from official sources and enter the model at a monthly frequency, as described in Table~\ref{tab:variables}. Interest rates measure monthly returns, prices measure monthly percentage changes, and energy consumption is measured in percentage changes using the log difference.
+
+% Sources and treatments and units
+In order to capture the effects of monetary policy on the ICV and its subgroups, we use the real Selic rate as the monetary policy variable, approximated by subtracting the IPCA from the Selic rate as follows:
+
+\begin{equation}
+r_{t} \approx i_{t} - \pi_{t},
+\end{equation}
+
+where $r_{t}$ is the real Selic rate, $i_{t}$ is the overnight Selic rate, and $\pi_{t}$ is the IPCA. The overnight Selic rate is accumulated in the month and annualized on a 252-business-day basis, obtained from the BCB Time Series Management System (SGS, series 4189), and converted to a monthly rate. Because the real Selic rate is constructed using contemporaneous IPCA inflation, the shock variable may be correlated with the current inflation process, and the impact response should therefore be interpreted with caution. Inflation, measured by the IPCA (BCB SGS series 433), required no treatment. 
+
+The supply side of the economy, represented by the change in gasoline prices, enters the model as a control variable. The average resale price of gasoline is obtained from the National Agency of Petroleum, Natural Gas and Biofuels (ANP) and converted to a monthly percentage change. 
+The demand side of the economy, represented by the change in energy consumption, is also included as a control variable, obtained from Celesc (Centrais Elétricas
+de Santa Catarina). We use the total consumption including both markets (captive and free) by all classes of establishments. The data is seasonally adjusted using the X-13ARIMA-SEATS method, and transformed into monthly percentage changes using the log difference.
+
+% Samples
+Three samples are used in the analysis: the full sample (July 2001 to December 2025), the pre-update sample (July 2001 to December 2018), and the post-update sample (January 2019 to December 2025). The pre- and post-update samples are used to compare the effects of real Selic shocks before and after the methodological update of the ICV series. Leads and lags are constructed within each sample, so that the pre-update estimates do not use post-update observations and vice versa; as a result, each horizon $h$ loses its last $h$ observations in the restricted samples. Because the model includes three lags and the gasoline series starts in July 2001, the first observation used in the regressions is November 2001 in the full and pre-update samples and April 2019 in the post-update sample.
+
+% All variables as they enter the model are available in the appendix A
+All variables as they enter the model are shown in Appendix~\ref{app:model-variables}, and their descriptive statistics are reported in Table~\ref{tab:descriptive}. Table~\ref{tab:variables} summarizes the variables used in the analysis, including their coverage, unit, and source.
+
+\begin{table}[htbp]
+\centering
+\caption{Variables used in the analysis (monthly data, July 2001 to December 2025)}
+\label{tab:variables}
+\begin{tabular}{llll}
+\hline
+Variable & Coverage & Unit & Source \\
+\hline
+Selic & Brazil & \% p.m. & BCB (SGS 4189) \\
+IPCA & Brazil & \% m/m & IBGE (SGS 433) \\
+Real Selic & Brazil & \% p.m. & Authors' calculation \\
+ICV and subgroups & Florianópolis & \% m/m & Udesc Esag \\
+Energy consumption & Florianópolis & 100 $\times$ log diff. & Celesc \\
+Gasoline price & Florianópolis & \% m/m & ANP \\
+\hline
+\end{tabular}
+\par\smallskip
+\parbox{0.8\textwidth}{\footnotesize Notes: All series are monthly. \% p.m. = percent per month; \% m/m = percentage change on the previous month; 100 $\times$ log diff. = 100 times the monthly log difference of the seasonally adjusted series ($\approx$ \% m/m). Sources are described in Section~\ref{sec:data-variables}.}
+\end{table}
+
+% \subsection{Identification strategy}
+
+\subsection{Econometric model}
+\label{sec:econometric-model}
+
+We use the local projections method \citep{jorda2005estimation} to estimate the impulse response functions of the ICV and its subgroups to shocks in the real Selic rate.
+
+\begin{equation}
+icv_{t+h} =
+\alpha_h+\beta_h r_t
++\sum_{j=1}^{p}\gamma_{h,j}icv_{t-j}
++\sum_{j=1}^{p}\delta_{h,j}'X_{t-j}
++\varepsilon_{t+h},
+\label{eq:local-projections}
+\end{equation}
+
+where 
+$icv_{t+h}$ is the ICV at time $t+h$, 
+$\alpha_h$ is the horizon-specific intercept for horizon $h$, 
+$\beta_h$ is the coefficient of the real interest rate at horizon $h$, 
+$r_t$ is the real interest rate at time $t$ (the shock variable),
+$\gamma_{h,j}$ is the coefficient of the ICV at time $t-j$, 
+$icv_{t-j}$ is the ICV at time $t-j$,
+$\delta_{h,j}$ is the vector of coefficients of the control variables at time $t-j$, 
+$X_{t-j}$ is a vector of control variables at time $t-j$, 
+and $\varepsilon_{t+h}$ is the error term.
+
+We use $p = 3$ lags of the response variable and the control variables, and we estimate the model for horizons $h = 0, 1, \ldots, H$, with $H = 24$.
+
+The dependent variable is regressed on the contemporaneous real interest rate, the lags of the dependent variable, and the lags of the control variables, once per horizon. 
+Each regression is estimated using ordinary least squares (OLS) with Newey-West standard errors to account for heteroskedasticity and autocorrelation.
+
+A shock of 1 p.p. per month in the real Selic rate is used as a proxy for changes in the monetary policy stance, and the value of the coefficient $\beta_h$ represents the response of the ICV to this shock at horizon $h$. 
+The impulse response function is then constructed by plotting the estimated coefficients $\beta_h$ against the horizons $h$.
+
+If the confidence intervals of the impulse response function do not include zero, we can conclude that the response is statistically significant at the 5\% level.
+
+\section{Results}
+\label{sec:Results}
+
+The same shock is applied to the ICV headline, the Food subgroup, and the two third-level subgroups (Food at Home and Food Away from Home).
+Every group and subgroup is analyzed in the full sample and in the restricted samples.
+We find that the ICV and its subgroups respond differently to the real Selic shock in terms of magnitude, timing, and persistence, but not in terms of direction (except one single horizon; see Section~\ref{sec:post-update}).
+In the full sample regression, the ICV headline, the ICV Food subgroup, and both third-level subgroups respond significantly to the shock.
+
+In the pre-update sample, Food at Home responds significantly only in the first months (horizons 0 to 4), while Food Away from Home responds only with a delay (horizons 8, 9 and 12). In the post-update sample, the pattern shifts: Food at Home is significant only at horizon 1, whereas Food Away from Home responds from the first month and remains significant at most horizons up to horizon 15 (1--2, 5--6, 9--11 and 13--15).
+
+In most responses, the dashed confidence bands suggest that the initial responses are estimated more precisely than those at longer horizons. Part of the impact response may be mechanical: the real Selic is computed as the Selic minus same-month IPCA, and since ICV and IPCA inflation co-move, a high IPCA lowers the measured real rate in the same month that ICV inflation is high, biasing the horizon-0 coefficient downward. Responses from horizon 1 onward are less exposed to this effect (see Section~\ref{sec:limitations}).
+
+\subsection{Full sample}
+
+The estimated impulse response functions indicate an initial decline in monthly ICV inflation following a 1 p.p. increase in the real Selic. 
+The overall ICV reaches its lowest point on impact, at approximately $-0.39$ p.p., before gradually approaching zero and fluctuating around slightly negative values. 
+At horizon 1, the Food index and the Food at Home subgroup reach their lowest points, at $-0.45$ p.p. and $-0.40$ p.p., respectively, while Food Away from Home reaches its lowest point of $-0.44$ p.p. at horizon 10.
+The subsequent adjustment differs across categories: Food at Home approaches zero relatively quickly, whereas Food Away from Home remains negative for longer, with estimates reaching $-0.33$ p.p. around horizon 14 before rising toward zero. 
+
+The overall ICV response is statistically distinguishable from zero through horizon 3, Food through horizon 4, Food at Home through horizon 1 (and again at horizon 4), and Food Away from Home through horizon 2 and again at most horizons between 6 and 15. 
+Beyond these horizons, the confidence intervals generally include zero, precluding rejection of the null hypothesis of no response at the 5\% significance level. 
+Overall, the results suggest an initially disinflationary response across all four indices, with a more persistent negative point estimate for Food Away from Home than for Food at Home.
+
+\begin{figure}[H]
+    \centering
+    % \title{ICV and its subgroups response to a 100 basis points shock in the real Selic rate}
+    \textbf{Response of the ICV and its subgroups to a 1 p.p. shock in the real Selic rate}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_3.png}
+    \caption{Top left: ICV. Top right: ICV Food. Bottom left: ICV Food at Home. Bottom right: ICV Food Away from Home. The dashed lines represent the 95\% confidence intervals.}
+    \label{fig:diagram3}
+\end{figure}
+
+\subsection{Pre-update sample}
+
+The pre-update sample shows a pattern similar to the full sample: all four indices decline on impact and then return toward zero. The ICV reaches $-0.51$ p.p. on impact but is significant only through horizon 1. Food and Food at Home reach $-0.51$ and $-0.52$ p.p. on impact and remain significant through horizon 4. Their nearly identical responses suggest that Food at Home dominated the Food index under the old weights. Food Away from Home is the only index not significant on impact; it responds with a delay, being significant at horizons 8, 9 and 12, with a trough of $-0.45$ p.p. at horizon 9, before returning toward zero. Apart from an isolated significant estimate at horizon 18 for the ICV, the remaining horizons are not statistically different from zero.
+
+\begin{figure}[H]
+    \centering
+    % \title{ICV and its subgroups response to a 100 basis points shock in the real Selic rate}
+    \textbf{Response of the ICV and its subgroups to a 1 p.p. shock in the real Selic rate}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_4.png}
+    \caption{Top left: ICV. Top right: ICV Food. Bottom left: ICV Food at Home. Bottom right: ICV Food Away from Home. The dashed lines represent the 95\% confidence intervals.}
+    \label{fig:diagram4}
+\end{figure}
+
+\subsection{Post-update sample}
+\label{sec:post-update}
+
+This sample differs from the others in that the ICV Food at Home subgroup responds at only two horizons, while the ICV Food Away from Home subgroup becomes responsive to the shock at several horizons.
+
+An increase in the real Selic is followed by a decline in all four cost-of-living indices, although Food at Home has the only statistically significant positive estimate in the analysis.
+The overall ICV falls to its lowest value of about $-0.36$ p.p. at horizon 1 and remains statistically significant through horizon 3. At the remaining horizons, it is not statistically significant, except at horizons 5, 8, and 13.
+The Food subgroup reaches its trough of approximately $-0.50$ p.p. at horizon 1 and returns toward zero by horizon 6; it is statistically significant at horizons 1--2 and 4, and sporadically between horizons 9 and 14 (9, 11, and 13--14).
+Food at Home presents its weakest response across samples, being statistically significant only at horizons 1 and 22. Food Away from Home shows the largest decline of all responses and samples, about $-0.70$ p.p. at horizon 1, and its response is statistically significant at horizons 1--2, 5--6, 9--11, and 13--15.
+
+Because the ICV Food at Home lost significance in the post-update sample compared to the pre-update sample, while the ICV Food Away from Home gained significance, the results suggest that the transmission mechanism of the ICV Food subgroups changed after the methodological update, although this comparison is not based on a formal test of the difference between samples.
+This shift may reflect the COVID-19 pandemic, which led to substantial changes in the supply side of the economy and in the consumption patterns of households, as discussed in Section~\ref{sec:icv-ipca}. However, the shift cannot be distinguished from the methodological update of the ICV series or from the effect of the shorter sample. 
+
+\begin{figure}[H]
+    \centering
+    % \title{ICV and its subgroups response to a 100 basis points shock in the real Selic rate}
+    \textbf{Response of the ICV and its subgroups to a 1 p.p. shock in the real Selic rate}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_5.png}
+    \caption{Top left: ICV. Top right: ICV Food. Bottom left: ICV Food at Home. Bottom right: ICV Food Away from Home. The dashed lines represent the 95\% confidence intervals.}
+    \label{fig:diagram5}
+\end{figure}
+
+\section{Limitations}
+\label{sec:limitations}
+
+Several caveats apply to the analysis.
+First, the real Selic is computed ex post as the nominal Selic minus same-month IPCA inflation. Because ICV and IPCA inflation co-move, a month of high IPCA inflation lowers the measured real rate while ICV inflation is also high, which biases the coefficient at horizon 0 downward. The response on impact may therefore be partly mechanical, whereas responses from horizon 1 onward are less exposed to this effect.
+
+Second, the real Selic is not an identified monetary policy shock. The Copom raises the policy rate when it expects inflation to rise, so part of the variation in the real Selic is an endogenous reaction to anticipated inflation. Because the model does not control for inflation expectations, the exchange rate, or commodity prices, this endogeneity is not removed and may bias the estimated responses toward zero or positive values (the so-called price puzzle).
+
+Third, the difference between responses in the two restricted samples is not based on a formal test, so we treat it as descriptive evidence of a change in the transmission mechanism of the ICV Food subgroups after the methodological update.
+
+Fourth, the short sample (only 84 months in the post-update sample) limits the statistical power of the analysis and results in wide confidence intervals, making it difficult to draw definitive conclusions about the magnitude and significance of the effects.
+
+Fifth, seasonal adjustment using the X-13ARIMA-SEATS method is applied to the full energy series, which may introduce look-ahead bias, as the adjustment may incorporate information from future periods. Because the filter is only applied to a control variable, it is unlikely to affect the results materially, but it is still a potential source of bias.
+
+Lastly, Food Away from Home shows a high share of exactly zero monthly changes before about 2008 (68\% of months in 2001--2007, versus 6\% after 2019). Beyond the usual downward price rigidity, this suggests infrequent price collection, which may delay or dampen the estimated response, consistent with the delayed response of Food Away from Home in the pre-update sample.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We compare inflation in Florianópolis (ICV) with national inflation (IPCA), and investigate whether the ICV headline and its subgroups (Food, Food at Home, Food Away from Home) respond differently to real Selic shocks.
+We find that the ICV is more volatile than the IPCA in the pre-update period, but less volatile in the post-update period. 
+Over the whole period, the ICV was above the IPCA in 61.5\% of the months, and its average 12-month inflation was higher (6.44\% vs 6.23\%).
+We also find that the ICV and its subgroups respond differently to real Selic shocks in terms of magnitude, timing, and persistence, but not in terms of direction (with one isolated exception). In the full sample, a 1 p.p. increase in the real Selic lowers monthly ICV inflation by about 0.31 p.p. at horizon 1, with Food Away from Home showing the most persistent response.
+The transmission pattern of real Selic shocks appears to have changed after the methodological update of the ICV series: Food at Home lost significance in the post-update sample compared to the pre-update sample, while Food Away from Home gained significance.
+The change in the transmission pattern may be related to the methodological update or to the COVID-19 pandemic, which led to substantial changes in household consumption patterns, or even to the shorter sample, but we cannot distinguish between these explanations. These results are subject to the caveats discussed in Section~\ref{sec:limitations}, notably that the real Selic is not an identified monetary policy shock.
+
+The present work contributes to the literature on the heterogeneous effects of monetary policy shocks by using a local projections approach with a city-level price index (ICV) as the response variable, providing evidence of how the real Selic rate relates to inflation in a large city whose prices are not covered by the IPCA.
+The research can be extended by using other subgroups of the ICV, such as Housing, Transportation, and Health, to investigate whether they respond differently to real Selic shocks. Future work could also replace the ex-post real Selic with an identified monetary policy shock, such as the surprise component of Copom decisions measured by changes in DI futures rates around meeting dates, which would allow the responses to be interpreted as causal effects of monetary policy.
+
+\bibliographystyle{plainnat}
+\bibliography{sample}
+
+\appendix
+
+\section{Model variables}
+\label{app:model-variables}
+
+% TODO: short intro (series exactly as they enter Equation~\ref{eq:local-projections}, full model sample, 2019 break marked).
+Figures~\ref{fig:appendix1}--\ref{fig:appendix4} show the variables as they enter Equation~\ref{eq:local-projections}. 
+They cover the full sample (July 2001 to December 2025), and the green dashed line marks the ICV methodological update in January 2019.
+
+\subsection{Descriptive statistics}
+\label{app:descriptive}
+Table~\ref{tab:descriptive} reports the descriptive statistics of the model variables in each sample.
+
+\input{tables/tab_descriptive}
+
+\subsection{Shock variable}
+% TODO: one sentence (e.g. built with same-month IPCA, hence noisy).
+The shock variable is constructed by subtracting the same-month IPCA from the monthly Selic rate, which may make the impact response partly mechanical (see Section~\ref{sec:limitations}).
+
+\begin{figure}[H]
+    \centering
+    \textbf{Monthly ex-post real Selic rate}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_appendix_1.png}
+    \caption{Monthly ex-post real Selic rate, $r_t = i_t - \pi_t$, in percent per month, from July 2001 to December 2025, where $i_t$ is the Selic rate (BCB SGS series 4189) converted to a monthly rate and $\pi_t$ is the monthly IPCA (IBGE). The green dashed line marks the ICV methodological update in January 2019.}
+    \label{fig:appendix1}
+\end{figure}
+
+\subsection{Response variables}
+% TODO: one sentence (e.g. Food Away from Home has many 0\% months before about 2008).
+The response variables are the ICV headline, the Food subgroup, and the two third-level subgroups, Food at Home and Food Away from Home.
+Food Away from Home shows many months with zero monthly change before about 2008 (68\% of months in 2001--2007; see Section~\ref{sec:limitations}), which may delay or dampen the response of this subgroup to the real Selic shock.
+
+\begin{figure}[H]
+    \centering
+    \textbf{Monthly change in the ICV and its Food subgroups}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_appendix_2.png}
+    \caption{Monthly percentage change in the ICV (top left), ICV Food (top right), ICV Food at Home (bottom left), and ICV Food Away from Home (bottom right), from July 2001 to December 2025. Source: Udesc Esag. The green dashed line marks the ICV methodological update in January 2019.}
+    \label{fig:appendix2}
+\end{figure}
+
+\subsection{Control variables}
+% TODO: one sentence per control (energy: log difference, approx. % change; gasoline: raw % change, larger swings after 2016).
+Two control variables are included in the model: one for the supply side and one for the demand side of the economy. 
+Gasoline prices represent the supply side and enter the model as the monthly percentage change in the average resale price of gasoline, not seasonally adjusted. 
+Energy consumption represents the demand side and enters the model as 100 times the log difference of seasonally adjusted total energy consumption, which approximates the percentage change. 
+Both controls cover the city of Florianópolis and are shown in Figures~\ref{fig:appendix3} and~\ref{fig:appendix4}.
+
+\begin{figure}[H]
+    \centering
+    \textbf{Monthly change in energy consumption}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_appendix_3.png}
+    \caption{Monthly change in total energy consumption, seasonally adjusted with X-13ARIMA-SEATS, computed as 100 times the log difference (approximately the percentage change), from July 2001 to December 2025. Source: Celesc. The green dashed line marks the ICV methodological update in January 2019.}
+    \label{fig:appendix3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \textbf{Monthly change in the price of gasoline}\par\medskip
+    \includegraphics[width=0.9\textwidth]{fig_appendix_4.png}
+    \caption{Monthly percentage change in the average resale price of gasoline, not seasonally adjusted, from July 2001 to December 2025. Source: National Agency of Petroleum, Natural Gas and Biofuels (ANP). The green dashed line marks the ICV methodological update in January 2019.}
+    \label{fig:appendix4}
+\end{figure}
+
+\end{document}

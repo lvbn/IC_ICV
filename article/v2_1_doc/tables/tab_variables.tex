@@ -1,0 +1,35 @@
+% Archived Table: Variables used in the analysis (Section 4.1, v2_1.tex), saved 2026-12-29.
+% To use it: delete the table from v2_1.tex and write \input{tables/tab_variables} in its place.
+% Do not keep both, or the label tab:variables will be defined twice.
+
+\begin{table}[htbp]
+\centering
+\caption{Variables used in the analysis (monthly data, 2001-07 to 2025-12)}
+\label{tab:variables}
+\begin{tabular}{lll}
+\hline
+Variable & Description & Unit \\
+\hline
+ICV and subgroups & Cost of Living Index & \% change on previous month \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} price index converted to monthly \% change} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} Udesc Esag} \\[4pt]
+IPCA & National inflation & \% change on previous month \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} -} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} IBGE (BCB SGS series 433)} \\[4pt]
+Selic & Monetary policy rate & \% per month \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} converted from \% per year (252-business-day basis) to \% per month} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} BCB (SGS series 4189)} \\[4pt]
+Real Selic & Real monetary policy rate & \% per month \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} monthly Selic minus monthly IPCA} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} authors' calculation} \\[4pt]
+Change in energy consumption & Energy consumption & 100 $\times$ monthly log change \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} SA (X-13ARIMA-SEATS), then 100 $\times$ log difference ($\approx$ \% change)} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} Celesc (total consumption, Florianópolis)} \\[4pt]
+Change in price of gasoline & Price of gasoline & \% change on previous month \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Treatment:} average resale price converted to monthly \% change (not SA)} \\
+\multicolumn{3}{l}{\quad\footnotesize\textit{Source:} ANP, Florianópolis} \\[4pt]
+\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize Notes: all series are observed at a monthly frequency, and all rates are expressed per month. SA = seasonally adjusted.}
+\end{table}
