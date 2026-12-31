@@ -61,7 +61,7 @@ Ordered as the items appear in `v2_1.tex`. Original line numbers are from
 - ✅ **Table 2** rebuilt (IPCA and Real Selic rows fixed; old version archived
   in `tables/tab_variables.tex`).
 - ✅ **Add a short summary-statistics table** (mean, SD, min, max, N per
-  sample). Added as Table 3 in Appendix A (built in `007_figures_and_tables`), with a pointer from 4.1.
+  sample). Added as Table 3 in Appendix A (built in `006_figures_and_tables`), with a pointer from 4.1.
 - ✅ **Energy unit:** confirm MWh against the Celesc file.
 
 ### 4.2 Econometric model
